@@ -1,130 +1,96 @@
-# Pie Launcher
+<p align="center">
+  <img src="./docs/assets/banner_hero_1600x900.png" alt="PieLauncher Banner Oficial" width="100%" />
+</p>
 
-Android home screen launcher that uses a dynamic
-[pie menu](https://en.wikipedia.org/wiki/Pie_menu)
-instead of tables of icons.
+<p align="center">
+  <img src="./docs/assets/icone_512.png" alt="Icone PieLauncher" width="96" />
+</p>
 
-Once you get used to it, you can launch your most frequently used apps
-using [muscle memory](https://en.wikipedia.org/wiki/Muscle_memory) without
-even looking at the screen.
+# PieLauncher (Edicao Customizada)
 
-Apps you don't use regularly are quickly available with just one tap and
-by typing the first one or two letters of the app name.
+<p align="left">
+  <img src="https://img.shields.io/badge/Plataforma-Android%20(Java)-10B981?style=flat-square" alt="Plataforma Android Java" />
+  <img src="https://img.shields.io/badge/Licenca-MIT-0D1117?style=flat-square" alt="Licenca MIT" />
+  <img src="https://img.shields.io/badge/Base-markusfisch%2FPieLauncher-10B981?style=flat-square" alt="Base markusfisch PieLauncher" />
+  <a href="https://edvan.org" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Portfolio-edvan.org-0D1117?style=flat-square" alt="Portfolio edvan.org" /></a>
+</p>
 
-If you find this app useful and wish to support its continued development,
-you can [buy me a coffee](https://www.buymeacoffee.com/markusfisch) or
-send some Bitcoin decimals to `bc1q2guk2rpll587aymrfadkdtpq32448x5khk5j8z`.
+Launcher Android leve e open-source baseado em menu radial dinamico que substitui grades tradicionais de icones por gestos rapidos guiados por memoria muscular.
 
-<a href="https://www.buymeacoffee.com/markusfisch" target="_blank"><img
-	src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png"
-	alt="Buy Me A Coffee"
-	style="height: 60px !important;width: 217px !important;"/></a>&nbsp;<a
-	href="https://liberapay.com/markusfisch/" target="_blank"><img
-	src="https://liberapay.com/assets/widgets/donate.svg"
-	alt="Liberapay"
-	style="height: 60px !important"/></a>&nbsp;<a
-	href="https://ko-fi.com/markusfisch" target="_blank"><img
-	src="https://storage.ko-fi.com/cdn/brandasset/kofi_s_tag_dark.png"
-	alt="Ko-fi"
-	style="height: 60px !important"/></a>
+Este fork e mantido sobre o projeto original [markusfisch/PieLauncher](https://github.com/markusfisch/PieLauncher) por **Edvan Pinheiro**, preservando integralmente os creditos originais e adicionando recursos voltados ao uso diario em aparelhos Android leves e uso noturno.
 
-## Video
+---
 
-[![Demo Video](http://img.youtube.com/vi/zg0h3s_yua8/0.jpg)](http://www.youtube.com/watch?v=zg0h3s_yua8)
+## Melhorias desta Edicao (Branch `master`)
 
-## Screenshots
+- **Relogio Nativo na Tela Inicial (`HomeClockView`):** exibicao limpa de hora e data diretamente na tela inicial sem widgets pesados.
+- **Ticker de Segundos Opcional:** atualizacao precisa de segundos em tempo real configuravel pelo usuario.
+- **Modo Cabeceira (Bedside Mode):** modo minimalista de baixa distracao para leitura confortavel em ambientes escuros.
+- **Configuracoes Reorganizadas com Icones Vetoriais 24dp (`PreferencesActivity`):** secoes claras com 32 icones vetoriais XML de 24dp para controle rapido de relogio, menu radial, aparencia e comportamento.
+- **Menu Radial e Busca Instantanea:** toque e segure para abrir o menu circular por memoria muscular, ou toque uma vez e digite uma ou duas letras para abrir qualquer aplicativo.
 
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screencap-zoomed.png"
-	alt="Screenshot Zoomed" width="160"/>
-<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/screencap-search.png"
-	alt="Screenshot Search" width="160"/>
+---
 
-## Get it
+## Capturas Reais no Android
 
-<a href="https://f-droid.org/de/packages/de.markusfisch.android.pielauncher/"><img
-	src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-	alt="Get it on F-Droid" height="80"/></a> <a
-	href="https://play.google.com/store/apps/details?id=de.markusfisch.android.pielauncher"><img
-	src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png"
-	alt="Get it on Google Play" height="80"></a>
+| Relogio na Tela Inicial (Redmi A2) | Menu Radial Dinamico | Lista e Busca Instantanea |
+| :---: | :---: | :---: |
+| ![PieLauncher Relogio na Tela Inicial](./docs/assets/prints/mobile_1.png) | ![PieLauncher Menu Radial](./docs/assets/prints/mobile_2.png) | ![PieLauncher Busca de Apps](./docs/assets/prints/mobile_3.png) |
 
-## Guide
+---
 
-### How to use the pie menu
+## Stack Tecnica
 
-Tap and hold to open the pie menu. Then swipe to choose an app to start.
+| Componente | Tecnologias |
+| :--- | :--- |
+| **Aplicacao Android** | Java puro, Android SDK, Canvas customizado (`AppPieView`, `HomeClockView`) |
+| **Recursos e UI** | Layouts XML nativos e 32 drawables vetoriais de 24dp |
+| **Build e Testes** | Gradle Wrapper (`./gradlew`), testes unitarios JUnit (`FrecencyTest`, `MenuItemsTest`, `SearchPickTest`, `HomeClockTest`) |
 
-![How to use pie menu](svg/guide_pie_menu.svg)
+---
 
-### How to open the app list
+## Como Compilar e Testar Localmente
 
-Tap once to open the list. Then type the name of an app you want to start.
-Usually, one or two letters are enough, even if you mistyped a letter.
-If the app in the top left is the one you want, you can hit the Search
-key on your keyboard to start it.
+1. Clone o repositorio:
 
-![How to open the app list](svg/guide_open_list.svg)
+```bash
+git clone https://github.com/Edvan-Pinheiro/PieLauncher.git
+cd PieLauncher
+```
 
-### How to close the app list quickly
+2. Configure o caminho do Android SDK em `local.properties` (ou via variavel `ANDROID_HOME`):
 
-Swipe down to close the app list.
+```properties
+sdk.dir=/caminho/para/android-sdk
+```
 
-![How to close the app list quickly](svg/guide_close_list.svg)
+3. Execute os testes unitarios e gere o APK debug:
 
-### How to edit the pie menu
+```bash
+./gradlew test
+./gradlew assembleDebug
+```
 
-Long press an app in the listing of apps to enter the editor for the pie menu.
-Use 4, 6, or 8 icons in the pie menu to make the most out of it.
+O APK compilado e gerado em `app/build/outputs/apk/debug/`.
 
-![How to edit the pie menu](svg/guide_edit_pie.svg)
+---
 
-### How to access Private space
+## Guia Rapido de Uso
 
-[Private space](https://source.android.com/docs/security/features/private-space)
-is a new feature in Android 15. If you enabled private space on your device,
-use `.` in the app search to unlock and access it.
+- **Abrir pelo Menu Radial:** toque e segure em qualquer ponto livre da tela inicial e deslize ate o aplicativo desejado.
+- **Busca Instantanea:** toque uma vez na tela inicial e digite as primeiras letras do app; pressione Buscar no teclado para abrir o primeiro resultado.
+- **Editar o Menu Radial:** pressione e segure um aplicativo na listagem para entrar no editor (recomenda-se 4, 6 ou 8 icones para maxima precisao por memoria muscular).
+- **Espaco Privado (Android 15+):** digite `.` na busca de aplicativos para desbloquear e acessar o Espaco Privado.
 
-## Troubleshooting
+---
 
-### There's a short delay after doing the home gesture
+## Creditos, Links e Licenca
 
-This is an Android bug that Google needs to fix.
-All 3rd party launchers suffer from this bug. See:
+- **Projeto Upstream Original:** [markusfisch/PieLauncher](https://github.com/markusfisch/PieLauncher) (Markus Fisch)
+- **Portfolio Oficial:** [https://edvan.org](https://edvan.org)
+- **GitLab Oficial:** [https://gitlab.com/edvan.org](https://gitlab.com/edvan.org)
+- **Fork no GitHub:** [https://github.com/Edvan-Pinheiro/PieLauncher](https://github.com/Edvan-Pinheiro/PieLauncher)
 
-* [Homescreen interaction delay with gesture navigation?](https://www.reddit.com/r/GooglePixel/comments/dp5x1i/homescreen_interaction_delay_with_gesture/)
-* [What is up with home gesture animations with 3rd party launchers.](https://www.reddit.com/r/GooglePixel/comments/ecvbiv/what_is_up_with_home_gesture_animations_with_3rd/)
-* [Nova Launcher Tweet](https://twitter.com/Nova_Launcher/status/1169295641538940930)
+Distribuido sob a licenca **MIT** ([LICENSE](./LICENSE)). Consulte tambem [PRIVACY.md](./PRIVACY.md) e [SECURITY.md](./SECURITY.md).
 
-A possible workaround is to **use the back gesture** instead of the home
-gesture wherever possible (this may not be desirable in a browser app,
-as it also closes the open tab).
-
-The back gesture works immediately and without any delay.
-
-### The soft keyboard takes too long to appear
-
-This is an issue of your keyboard app that may do too much work.
-Unfortunately, GBoard is not the best choice for all devices.
-Please check for a lighter alternative keyboard.
-
-### The launcher is unresponsive after unlocking the device
-
-On some devices, after unlock, the home screen appears frozen: taps
-produce haptic feedback but the pie menu doesn't open. This is a known
-Android bug affecting all 3rd party launchers
-([issuetracker.google.com/issues/353538494](https://issuetracker.google.com/issues/353538494)).
-It occurs when another app (e.g. Assistant, Tasker, or an incoming call)
-controls the display while the screen is off, causing Android to skip the
-initial draw of the launcher's window on unlock.
-
-Pie Launcher works around this by forcing a redraw when the window regains
-focus. If this doesn't help on your device, you can enable **Force relaunch**
-in the settings, which fully recreates the home screen on each restart.
-
-### Home returns to the default launcher
-
-Please set Pie Launcher as your default home screen launcher.
-
-You can either do this manually from your phone's Settings → Apps → Default
-apps. Or from the settings within Pie Launcher (enter the editor and tap on
-the settings icon) where there should be an item "Make default launcher".
+Edicao customizada por **[Edvan Pinheiro](https://edvan.org)** | [oi.edvan.org](https://oi.edvan.org) | [contato@edvan.org](mailto:contato@edvan.org)
