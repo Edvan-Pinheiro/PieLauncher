@@ -592,7 +592,12 @@ public class HomeClockView extends View {
 		currentDate.setTime(System.currentTimeMillis());
 		String nextTime = timeFormat.format(currentDate);
 		String nextDate = formatDate(dateFormat.format(currentDate), locale);
-		if (!nextTime.equals(currentTimeText) || !nextDate.equals(currentDateText)) {
+		boolean dateChanged = !nextDate.equals(currentDateText);
+		boolean timeLengthChanged = nextTime.length() != currentTimeText.length();
+		if (!nextTime.equals(currentTimeText) || dateChanged) {
+			if (dateChanged || timeLengthChanged) {
+				layoutDirty = true;
+			}
 			currentTimeText = nextTime;
 			currentDateText = nextDate;
 			invalidate();
